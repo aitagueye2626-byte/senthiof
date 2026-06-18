@@ -9,6 +9,7 @@
 
 html {
   height: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -424,7 +425,7 @@ table {
   width: 100% !important;
   border-collapse: separate !important;
   border-spacing: 0 !important;
-  min-width: 500px;
+  min-width: 400px;
 }
 
 thead th {
@@ -547,7 +548,24 @@ tbody tr:hover { background-color: rgba(240, 253, 244, 0.8) !important; }
     left: 20px;
   }
 
-  /* Admin : sidebar en haut */
+  /* Tableaux scrollables horizontalement */
+  .table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 320px;
+    font-size: 12px !important;
+  }
+
+  thead th, tbody td {
+    padding: 10px 10px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+
+  /* Sidebar admin horizontale */
   .mise-en-page {
     flex-direction: column;
     overflow: visible;

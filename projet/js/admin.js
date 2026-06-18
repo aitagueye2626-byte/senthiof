@@ -100,10 +100,12 @@ function getSectionTableauDeBord() {
     </div>
     <div class="section-tableau">
       <h2>Transactions récentes</h2>
+      <div class="table-container">
       <table>
         <thead><tr><th>Client</th><th>Date</th><th>Produit</th><th>Quantité</th><th>Prix unitaire</th><th>Montant total</th></tr></thead>
         <tbody id="corpsTableauAdmin"></tbody>
       </table>
+      </div>
     </div>
     <div class="totaux">
       <p>Nombre de transactions : <strong id="totalTransactionsAdmin">—</strong></p>
@@ -135,10 +137,12 @@ function getSectionPoisson(produits) {
     </div>
     <div class="section-tableau">
       <h2>Liste des poissons (${produits.length})</h2>
+      <div class="table-container">
       <table>
         <thead><tr><th>#</th><th>Nom</th><th>Prix unitaire</th><th>Actions</th></tr></thead>
         <tbody>${lignes}</tbody>
       </table>
+      </div>
     </div>
   `;
 }
@@ -221,8 +225,7 @@ function getSectionStock(produits, transactions, stocks) {
       <div class="metrique-stock" style="background:#9c27b0;color:black;"><div style="font-size:12px;opacity:.8;">Hors stock</div><div style="font-size:24px;font-weight:bold;">${horsStock}</div></div>
       <div class="metrique-stock" style="background:#f44336;color:black;"><div style="font-size:12px;opacity:.8;">Rupture de stock</div><div style="font-size:24px;font-weight:bold;">${ruptureStock}</div></div>
     </div>
-    <div class="section-tableau">
-      <table id="tableauStock">
+    <div class="section-tableau"><div class="table-container"><table id="tableauStock">
         <thead><tr><th>Nom du poisson</th><th>Prix(FCFA/kg)</th><th>Stock disponible</th><th>Statut</th><th>Actions</th></tr></thead>
         <tbody id="corpsStock">${lignes}</tbody>
       </table>
@@ -341,10 +344,12 @@ function getSectionVente(produits) {
     </div>
     <div class="section-tableau" style="margin-bottom:20px;">
       <h2>Panier de vente</h2>
+      <div class="table-container">
       <table>
         <thead><tr><th>Nom du poisson</th><th>Prix(FCFA/kg)</th><th>Quantité</th><th>Montant</th></tr></thead>
         <tbody>${lignesProduits}</tbody>
       </table>
+      </div>
       <div style="display:flex;justify-content:flex-end;align-items:center;padding:16px 0;gap:20px;">
         <span style="font-size:16px;font-weight:bold;">Total :</span>
         <span id="totalVente" style="font-size:22px;font-weight:bold;color:#1565c0;">0 FCFA</span>
@@ -453,8 +458,7 @@ function getSectionCommandes() {
       <button type="button" onclick="filtrerParStatut('Confirmée')" style="padding:8px 20px;border-radius:20px;border:2px solid #1565c0;cursor:pointer;font-weight:bold;background:#e3f2fd;color:#1565c0;">✓ Confirmée</button>
       <button type="button" onclick="filtrerParStatut('Annulée')" style="padding:8px 20px;border-radius:20px;border:2px solid #c62828;cursor:pointer;font-weight:bold;background:#ffebee;color:#c62828;">Annulée</button>
     </div>
-    <div class="section-tableau">
-      <table><thead><tr><th>Clients</th><th>Montants</th><th>Statuts</th><th>Action</th></tr></thead><tbody id="corpsCommandes"></tbody></table>
+    <div class="section-tableau"><div class="table-container"><table><thead><tr><th>Clients</th><th>Montants</th><th>Statuts</th><th>Action</th></tr></thead><tbody id="corpsCommandes"></tbody></table>
       <div style="text-align:center;margin-top:16px;">
         <button type="button" onclick="voirToutesCommandes()" style="background:white;border:2px solid #1565c0;color:#1565c0;padding:10px 28px;border-radius:6px;cursor:pointer;font-weight:bold;">Voir toutes les commandes</button>
       </div>
